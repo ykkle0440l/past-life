@@ -366,6 +366,19 @@ body.has-cta-bar .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 .record-table dt { font-family: var(--display); color: var(--ink-soft); }
 .record-table dd { padding-left: 12px; border-left: 1px solid rgba(43,37,32,.18); }
+/* 희귀도 퍼센트 상자 (2.0% 이하인 귀한 전생은 도장 색) */
+.rare-pct {
+  display: inline-block;
+  padding: 0 8px;
+  font-size: .92rem;
+  line-height: 1.6;
+  vertical-align: 1px;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  border: 1px solid rgba(43,37,32,.35);
+  border-radius: 4px;
+}
+.rare-pct.is-rare { color: var(--seal); border-color: var(--seal); background: rgba(178,58,46,.08); font-weight: 700; }
 .record-sec { margin-top: 22px; }
 .record-sec h3 {
   font-family: var(--display);

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=ac7b0e5728">
+<link rel="stylesheet" href="/assets/site.css?v=17b826f84b">
 
 <!-- 구글 애드센스 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8262915217195031"
@@ -91,7 +91,7 @@
                 <dt>시대</dt><dd id="rEra"></dd>
                 <dt>장소</dt><dd id="rPlace"></dd>
                 <dt>환생</dt><dd id="rCount"></dd>
-                <dt>희귀도</dt><dd id="rRare"></dd>
+                <dt>희귀도</dt><dd><span class="rare-pct" id="rRare"></span></dd>
               </dl>
 
               <section class="record-sec">
@@ -334,13 +334,14 @@
     var number = 1 + Math.floor(r() * 99);
     var count = 3 + Math.floor(r() * 106);
     // 희귀도: 이 전생이 실제로 나오는 비율 (읽을거리 '전생 결과 292만 번 돌려 봤어요', _build/stats_pastlife.js)
-    var rare = '1,000명 중 약 ' + Math.round(share * 1000) + '명';
+    var per1000 = Math.round(share * 1000);
+    var rare = (per1000 / 10).toFixed(1) + '%';
     return {
       isAnimal: isAnimal, era: era, place: place, title: role.t,
       story: (role.d + ' ' + (isAnimal ? '' : trait)).trim(),
       ending: ending, trace: role.trace,
       bond: bond.replace(/\{m\}/g, month),
-      color: color, number: number, count: count, rare: rare
+      color: color, number: number, count: count, rare: rare, isRare: per1000 <= 20
     };
   }
 
@@ -381,6 +382,7 @@
     $('rPlace').textContent = life.place;
     $('rCount').textContent = '이번이 ' + life.count + '번째 삶';
     $('rRare').textContent = life.rare;
+    $('rRare').classList.toggle('is-rare', life.isRare);
     $('rStory').textContent = life.story;
     $('rEnd').textContent = life.ending;
     $('rTrace').textContent = life.trace;
