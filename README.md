@@ -49,6 +49,13 @@ python3 _build/qa.py
 - 전생 거울과 분위기를 다르게(밝은 파스텔) 하려고 공통 틀 대신 따로 만든 틀을 써요. 맨 위 전생 거울 이름과 메뉴도 없어요.
 - 링크를 붙였을 때 보이는 그림 `share-shop.png` 는 `python3 _build/make_share_shop.py` 로 만들어요.
 
+## 전생 결과 통계
+
+읽을거리 `전생 결과 292만 번 돌려 봤어요`(/read/past-life-stats/)의 숫자는 `node _build/stats_pastlife.js` 로 셌어요.
+사이트와 같은 계산 코드로 이름 200개 × 생일 14,610일을 모두 넣어 전생별·시대별 비율을 보여 줘요.
+전생 목록(past-life/index.html 의 LIVES, ANIMALS)을 바꾸면 이 스크립트를 다시 돌려서 글의 숫자도 고쳐 주세요.
+결과 화면의 희귀도(`1,000명 중 약 N명`)는 시대 수와 그 시대의 직업 수로 계산해서, 이 통계와 같은 비율이 나와요.
+
 ## 신년 타로 공유 이미지
 
 `share-2027.png` 는 `python3 _build/make_share_newyear.py` 로 만들었어요. 문구를 바꿀 때만 다시 실행하면 돼요.

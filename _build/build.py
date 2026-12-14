@@ -218,7 +218,7 @@ def guide_pastlife(lives, animals):
       ])}
 
       <h2>더 읽어 보기</h2>
-      {read_list([article('mirror-of-karma'), article('past-life-jobs'), article('reincarnation')])}
+      {read_list([article('past-life-stats'), article('mirror-of-karma'), article('past-life-jobs'), article('reincarnation')])}
     </section>'''
 
 

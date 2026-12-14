@@ -9,6 +9,10 @@ from urllib.parse import parse_qs, unquote, urlparse
 from html.parser import HTMLParser
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from content_read import ARTICLES  # 읽을거리 글 수는 content_read.py 를 따라가요
+N_READ = len(ARTICLES)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(tempfile.gettempdir()) / 'pstlf-qa'
 OUT.mkdir(exist_ok=True)
@@ -219,7 +223,7 @@ try:
         pg = open_page(ctx, '/', 'hub')
         check(pg.locator('.test').count() == 4, 'hub: 테스트 4개')
         check(pg.locator('.test').first.get_attribute('href') == '/tarot/2027/', 'hub: 신년 타로가 맨 위')
-        check(pg.locator('.read-list li').count() == 5, 'hub: 읽을거리 5개')
+        check(pg.locator('.read-list li').count() == N_READ, f'hub: 읽을거리 {N_READ}개')
         check(pg.locator('.mirror-rim').is_visible(), 'hub: 거울 테두리')
         pg.goto(B + '/?n=%EA%B9%80%ED%95%98%EB%8A%98&s=1yv0xfq'); pg.wait_for_url('**/past-life/**'); wait_result(pg)
         check(pg.inner_text('#rTitle').startswith('탐정 소설을 쓰던 무명 작가'), 'hub: 예전 공유 링크 이동')
@@ -470,7 +474,7 @@ try:
         pg.close()
         # 읽을거리
         pg = open_page(ctx, '/read/', 'read'); links = re.findall(r'href="(/read/[a-z-]+/)"', pg.content())
-        check(len(set(links)) == 5, 'read: 글 5편')
+        check(len(set(links)) == N_READ, f'read: 글 {N_READ}편')
         for l in sorted(set(links)):
             pg.goto(B + l); pg.wait_for_timeout(80)
             n = len(pg.inner_text('main')); check(n > 1200, f'{l}: 글 분량 {n}')

@@ -158,7 +158,7 @@
       <details><summary>같은 이름이면 결과가 모두 같나요?</summary><div><p>이름과 생년월일을 함께 보기 때문에, 이름이 같아도 생년월일이 다르면 다른 전생이 나와요. 반대로 같은 이름과 생년월일을 넣으면 언제나 같은 결과가 나와요.</p></div></details><details><summary>생년월일은 어떻게 입력하나요?</summary><div><p>1998년 4월 17일생이라면 19980417처럼 숫자 8자리로 입력하면 돼요. 980417처럼 6자리로 입력해도 알아서 읽어요.</p></div></details><details><summary>입력한 이름과 생년월일은 저장되나요?</summary><div><p>아니요. 계산은 지금 쓰고 있는 휴대폰이나 컴퓨터 안에서만 이루어지고, 서버로 보내거나 저장하지 않아요. 결과를 공유하면 링크에 이름과 결과 번호만 담기고, 생년월일은 담기지 않아요.</p></div></details><details><summary>결과는 믿어도 되나요?</summary><div><p>전생 체험은 재미로 즐기는 놀이예요. 결과에 나온 이야기는 지난 삶을 증명하는 것이 아니라, 다른 시대의 나를 상상해 보는 작은 이야기로 봐 주세요.</p></div></details>
 
       <h2>더 읽어 보기</h2>
-      <ul class="read-list"><li><a href="/read/mirror-of-karma/">지난 삶을 비추는 거울, 업경대 이야기<small>전생 거울이라는 이름은 옛이야기 속 업경대에서 왔어요. 저승의 거울 업경대가 어떤 거울인지 알아봐요.</small></a></li><li><a href="/read/past-life-jobs/">전생 결과에 나오는 옛 직업들, 실제로 있었을까?<small>벽란도의 상인, 조선의 전기수, 관상감의 천문관까지. 전생 결과에 나오는 직업들의 실제 역사를 소개해요.</small></a></li><li><a href="/read/reincarnation/">사람들은 왜 전생을 궁금해할까: 윤회와 전생 이야기<small>돌고 도는 삶, 윤회는 어디서 온 생각일까요? 동양과 서양의 전생 이야기와 우리가 전생 테스트를 즐기는 이유를 정리했어요.</small></a></li></ul>
+      <ul class="read-list"><li><a href="/read/past-life-stats/">전생 결과 292만 번 돌려 봤어요: 가장 흔한 전생과 가장 귀한 전생<small>이름 200개와 생일 14,610일을 모두 넣어 전생 거울을 돌려 봤어요. 동물 전생은 정말 열 명 중 한 명일까요? 가장 귀한 전생은 무엇일까요?</small></a></li><li><a href="/read/mirror-of-karma/">지난 삶을 비추는 거울, 업경대 이야기<small>전생 거울이라는 이름은 옛이야기 속 업경대에서 왔어요. 저승의 거울 업경대가 어떤 거울인지 알아봐요.</small></a></li><li><a href="/read/past-life-jobs/">전생 결과에 나오는 옛 직업들, 실제로 있었을까?<small>벽란도의 상인, 조선의 전기수, 관상감의 천문관까지. 전생 결과에 나오는 직업들의 실제 역사를 소개해요.</small></a></li><li><a href="/read/reincarnation/">사람들은 왜 전생을 궁금해할까: 윤회와 전생 이야기<small>돌고 도는 삶, 윤회는 어디서 온 생각일까요? 동양과 서양의 전생 이야기와 우리가 전생 테스트를 즐기는 이유를 정리했어요.</small></a></li></ul>
     </section>
     <!-- guide:end -->
 
@@ -318,11 +318,13 @@
   function buildLife(seed) {
     var r = S.rng(seed);
     var isAnimal = r() < 0.1;
-    var era, place, role;
+    var era, place, role, share;
     if (isAnimal) {
       role = S.pick(r, ANIMALS); era = role.era; place = role.place;
+      share = 0.1 / ANIMALS.length;
     } else {
       var life = S.pick(r, LIVES); role = S.pick(r, life.roles); era = life.era; place = life.place;
+      share = 0.9 / LIVES.length / life.roles.length;
     }
     var trait = S.pick(r, TRAITS);
     var ending = S.pick(r, isAnimal ? ANIMAL_ENDINGS : ENDINGS);
@@ -331,7 +333,8 @@
     var color = S.pick(r, COLORS);
     var number = 1 + Math.floor(r() * 99);
     var count = 3 + Math.floor(r() * 106);
-    var rare = isAnimal ? ('1,000명 중 ' + (3 + Math.floor(r() * 7)) + '명') : ('100명 중 ' + (2 + Math.floor(r() * 8)) + '명');
+    // 희귀도: 이 전생이 실제로 나오는 비율 (읽을거리 '전생 결과 292만 번 돌려 봤어요', _build/stats_pastlife.js)
+    var rare = '1,000명 중 약 ' + Math.round(share * 1000) + '명';
     return {
       isAnimal: isAnimal, era: era, place: place, title: role.t,
       story: (role.d + ' ' + (isAnimal ? '' : trait)).trim(),
